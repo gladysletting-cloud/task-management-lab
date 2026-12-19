@@ -12,7 +12,16 @@ tasks = []
 
 # Implement add_task function
 def add_task(title, description, due_date):
-    if validate_task_title(title) and validate_task_description(description) and validate_due_date(due_date):
+    try:
+        valid = (
+            validate_task_title(title)
+            and validate_task_description(description)
+            and validate_due_date(due_date)
+        )
+    except ValueError as error:
+        print(error)
+        return
+    if valid:
         task = {
             "title": title,
             "description": description,
